@@ -61,7 +61,8 @@ public sealed class QaWebApplicationFactory : WebApplicationFactory<Program>, IA
     public HttpClient CreateAuthenticatedClient(Guid tenantId, Guid userId, string role = "Admin", string name = "QA Admin")
     {
         var client = CreateClient();
-        var token = SimpleJwt.CreateToken(userId, "qa@lealcontrol.com", name, role, tenantId, "Empresa QA S.A.");
+        var modules = """["sales","crm","purchases","inventory","finance","fleet","hr","grains","accounting"]""";
+        var token = SimpleJwt.CreateToken(userId, "qa@lealcontrol.com", name, role, tenantId, "Empresa QA S.A.", modules);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         client.DefaultRequestHeaders.Add("X-Tenant-Id", tenantId.ToString());
         return client;
